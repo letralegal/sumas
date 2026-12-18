@@ -1,0 +1,28 @@
+SUMA AVENTURA - SUMAS Y RESTAS (PWA ANDROID)
+
+Sube estos cinco archivos juntos al repositorio de GitHub Pages:
+  index.html
+  manifest.webmanifest
+  sw.js
+  icono-192.png
+  icono-512.png
+
+Después, abre su enlace HTTPS en Chrome para Android y pulsa
+«Instalar» desde la pantalla inicial. También puedes usar
+Chrome > menú ⋮ > Instalar aplicación / Agregar a pantalla principal.
+
+Tendrás dos tarjetas: SUMAS (100 ejercicios) y RESTAS (50 ejercicios).
+Se pueden arrastrar las alternativas o tocarlas. Hay voz en español.
+En las restas, las frutas tachadas representan las que se quitan.
+No hay ningún espacio para resultados en el panel de las frutas.
+
+El progreso de sumas y restas se guarda por separado. Si anteriormente
+usabas Suma Aventura v1 en el mismo dominio y navegador, se recupera
+el progreso de las sumas anteriores.
+
+Para actualizar el juego en un teléfono ya instalado, reemplaza todos
+los archivos en GitHub Pages y abre el sitio con internet. La nueva
+versión de sw.js reemplaza la caché anterior y conserva los avances.
+
+La voz depende del sistema Android y de tener instalada una voz en español.
+El contenido del juego no necesita conexión después de la primera carga.

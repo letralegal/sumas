@@ -1,18 +1,19 @@
 {
   "id": "./index.html",
-  "name": "Suma Aventura - 100 sumas",
+  "name": "Suma Aventura - Sumas y restas",
   "short_name": "Suma Aventura",
-  "description": "Aprende a sumar con frutas, objetos, voz y respuestas para arrastrar. 100 sumas de fácil a difícil.",
+  "description": "Aprende con dibujos, frutas, voz, 100 sumas y 50 restas.",
   "lang": "es",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f9faff",
-  "theme_color": "#6657e8",
+  "theme_color": "#6957ea",
   "categories": ["education", "kids", "games"],
   "icons": [
-    {"src": "./icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "./icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "./icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
