@@ -1,69 +1,34 @@
-/* APRENDE A | PWA Android | versión 4 */
-const CACHE_NAME = 'aprende-a-v4.0.0';
-const APP_FILES = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icono-192.png',
-  './icono-512.png'
-];
+const scope = self.registration.scope;
+const prefix = 'aprende-a:' + scope + ':';
+const cacheName = prefix + 'v5';
+const files = ['index.html', 'voces.bin', 'manifest.webmanifest',
+  'icono-192.png', 'icono-512.png'].map(file => new URL(file, scope).href);
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(files.map(url => new Request(url, {cache: 'reload'})));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(names => Promise.all(
-        names.filter(name =>
-          (name.startsWith('aprende-a-') || name.startsWith('suma-aventura-')) &&
-          name !== CACHE_NAME
-        ).map(name => caches.delete(name))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    for (const name of await caches.keys()) {
+      if (name.startsWith(prefix) && name !== cacheName) await caches.delete(name);
+    }
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-  if (new URL(request.url).origin !== self.location.origin) return;
-
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put('./index.html', copy))
-            .catch(() => {});
-        }
-        return response;
-      }).catch(async () =>
-        (await caches.match(request, {ignoreSearch: true})) ||
-        (await caches.match('./index.html')) ||
-        Response.error()
-      )
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then(cached =>
-      cached || fetch(request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put(request, copy))
-            .catch(() => {});
-        }
-        return response;
-      })
-    )
-  );
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  url.search = '';
+  const target = url.href === scope ? files[0] : url.href;
+  if (!files.includes(target)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    return (await cache.match(target)) || fetch(event.request);
+  })());
 });
