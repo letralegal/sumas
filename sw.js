@@ -1,7 +1,7 @@
 const scope = self.registration.scope;
 const prefix = 'aprende-a:' + scope + ':';
-const cacheName = prefix + 'v5';
-const files = ['index.html', 'voces.bin', 'manifest.webmanifest',
+const cacheName = prefix + 'v6';
+const files = ['index.html', 'manifest.webmanifest',
   'icono-192.png', 'icono-512.png'].map(file => new URL(file, scope).href);
 
 self.addEventListener('install', event => {
