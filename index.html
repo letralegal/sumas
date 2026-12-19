@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#6b6cf4">
+<meta name="theme-color" content="#7052ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Suma Aventura">
+<meta name="apple-mobile-web-app-title" content="APRENDE A">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="application-name" content="Suma Aventura">
-<meta name="description" content="Aprende a sumar, restar y leer con dibujos, voz y juegos interactivos para niños.">
+<meta name="application-name" content="APRENDE A">
+<meta name="description" content="APRENDE A: sumas, restas y lectura con dibujos, voz y juegos infantiles.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icono-192.png">
 <link rel="apple-touch-icon" href="./icono-192.png">
-<title>Suma Aventura</title>
+<title>APRENDE A · Aprender jugando</title>
 <style>
 :root{
   --bg:#f7f8ff;
@@ -173,16 +173,152 @@ button:focus-visible{outline:3px solid #f3b23e;outline-offset:3px}
   .read-choice{min-height:76px}
   .finish-actions .icon-btn{width:64px;height:64px}
 }
+
+/* v4 — Estilo renovado: colores vivos y navegación para prelectores. */
+:root{--ink:#243056;--purple:#7855f8;--shadow:0 12px 27px rgba(65,59,130,.15)}
+body{
+ background:radial-gradient(circle at 2% 0%,#d7edff 0,transparent 35%),
+ radial-gradient(circle at 100% 5%,#ffdef0 0,transparent 34%),
+ radial-gradient(circle at 0% 98%,#fff0a8 0,transparent 34%),
+ #f8fbff;
+}
+.app{gap:10px}
+.topbar{min-height:56px;margin-bottom:0}
+.brandmark{background:#fff;border:3px solid white;width:54px;height:54px;border-radius:19px;overflow:hidden;box-shadow:0 8px 20px rgba(100,67,210,.19)}
+.brandmark img{width:100%;height:100%;object-fit:cover}
+.brandtitle{font-size:clamp(20px,4.3vw,27px);font-weight:1000;letter-spacing:-.8px;color:#5545cb}
+.brandmini{letter-spacing:1.5px;color:#7f77b1;font-size:11px;margin-top:5px}
+.icon-btn{border:2px solid #e7defe;color:#684dd3;border-radius:17px}
+.home{gap:17px;justify-content:center;max-width:880px}
+.hero{min-height:154px;padding:11px 20px;border-radius:32px;isolation:isolate;overflow:hidden;box-shadow:0 13px 28px rgba(86,77,198,.21)}
+.hero-cloud{background:linear-gradient(110deg,#7050f6 0%,#8355fc 46%,#ed6cab 100%);border-radius:32px;inset:0}
+.hero-cloud::after{content:"";position:absolute;width:230px;height:230px;right:-68px;top:-120px;border:34px solid rgba(255,255,255,.12);border-radius:50%}
+.hero-inner{z-index:1;gap:21px;justify-content:center;flex-wrap:nowrap;width:100%}
+.hero-logo{height:114px;width:114px;object-fit:cover;border:4px solid #fff;border-radius:28px;box-shadow:0 8px 17px rgba(20,12,117,.28);flex:none;transform:rotate(-6deg)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;min-width:0}
+.hero-heading{font-size:clamp(29px,4.8vw,49px);font-weight:1000;line-height:1.05;letter-spacing:-1.3px;color:white;text-shadow:0 3px 8px rgba(40,20,110,.2);white-space:nowrap}
+.hero-icons{font-size:clamp(21px,3vw,32px);background:rgba(255,255,255,.18);padding:6px 12px;border-radius:15px;white-space:nowrap}
+.hero-spark{position:absolute;z-index:1;pointer-events:none}
+.hero-spark-one{right:30px;top:12px;font-size:28px;transform:rotate(10deg)}
+.hero-spark-two{left:14px;bottom:7px;font-size:25px}
+.cards{gap:14px}
+.module-card{box-shadow:0 12px 23px rgba(75,69,129,.17);border:0;color:white;border-radius:27px;min-height:254px;justify-content:space-between;gap:3px;padding:14px 12px 17px;isolation:isolate}
+.module-card::before{content:"";position:absolute;right:-22px;top:-30px;width:170px;height:170px;border-radius:50%;border:35px solid rgba(255,255,255,.1);background:none;transform:none}
+.module-card::after{content:"";position:absolute;left:-25px;bottom:-40px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.13);z-index:-1}
+.module-card.sum{background:linear-gradient(138deg,#1577ff 0%,#18c4ef 100%);color:white}
+.module-card.sub{background:linear-gradient(137deg,#fb7434 0%,#ffbe37 100%);color:white}
+.module-card.read{background:linear-gradient(136deg,#06ac6b 0%,#32dc9e 100%);color:white}
+.module-top{min-height:26px;align-items:center}
+.module-reset{background:rgba(255,255,255,.25);color:white;border:1px solid rgba(255,255,255,.5);font-weight:1000;min-width:32px;min-height:32px}
+.module-fig{min-height:94px;gap:2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.module-icon{font-size:73px;line-height:1.12;filter:drop-shadow(0 8px 5px rgba(31,45,84,.15))}
+.module-mini{font-size:23px;font-weight:1000;letter-spacing:.5px;line-height:1;text-shadow:0 2px 5px rgba(18,43,92,.12)}
+.module-label{font-size:clamp(22px,2.6vw,30px);line-height:1.02;letter-spacing:-.5px;text-shadow:0 2px 6px rgba(12,53,76,.11);display:flex;flex-direction:column;gap:3px}
+.module-label small{font-size:.58em;font-weight:850;opacity:.96;letter-spacing:0}
+.module-label strong{font-size:1em;font-weight:1000;text-transform:uppercase}
+.module-progress{background:rgba(255,255,255,.27);border:1px solid rgba(255,255,255,.53);color:white;padding:7px 13px;font-size:13px}
+.module-arrow{position:absolute;right:13px;bottom:13px;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:rgba(255,255,255,.28);color:white;border:1.5px solid rgba(255,255,255,.5);font-size:15px;padding-left:2px}
+.install-btn{border:2px solid #e9ddfe;box-shadow:0 8px 20px rgba(94,72,147,.1);color:#674bc1}
+.progress-card{border:2px solid #e7ddff;box-shadow:0 9px 21px rgba(91,73,156,.08);padding:12px 14px}
+.progress-num{color:#6551d9}
+.track{background:#e9e9fc}.fill{background:linear-gradient(90deg,#6756ff,#2fc7ef)}
+.listen-btn{background:linear-gradient(135deg,#7b60ff,#c65dff);color:white;box-shadow:0 8px 16px rgba(104,78,223,.23)}
+.math-panel{background:linear-gradient(160deg,#daf2ff,#b4e3ff);border:2px solid #8dd4ff}
+.visual-panel{background:linear-gradient(160deg,#fff1c6,#ffdba2);border:2px solid #ffc87a}
+.read-panel-left{background:linear-gradient(160deg,#c9ffdf,#a6f4d5);border:2px solid #77dfb0}
+.read-panel-right{background:linear-gradient(170deg,#f6eaff,#e9d7ff);border:2px solid #dbbfff}
+.equation{color:#174c98}
+.answer-slot{border-color:#4b9cec;background:white;color:#5b99c9}
+.answer-slot.correct{background:#d6ffea;border-color:#08b572;color:#078955;box-shadow:0 7px 15px rgba(25,179,102,.18)}
+.object-group{border:2px solid rgba(255,173,80,.42);background:rgba(255,255,255,.7)}
+.options{border:2px solid #ece5ff;box-shadow:0 8px 20px rgba(86,70,170,.08);padding:12px}
+.choice{border:2px solid #d3c7ff;background:linear-gradient(180deg,#f4edff,#e9e1ff);color:#503ab8;box-shadow:0 5px 12px rgba(109,81,203,.1)}
+.choice.correct-choice,.read-choice.correct-choice{background:linear-gradient(160deg,#d6ffe9,#b2f5d1);border-color:#18c18c;color:#0e9169;opacity:1!important}
+.read-choice{border:2px solid #d8c1ff;background:linear-gradient(150deg,#fff,#f0e5ff);color:#6544c1;letter-spacing:.4px;min-height:75px}
+.read-word-big{background:rgba(255,255,255,.78);color:#098e60;min-width:130px;font-size:clamp(27px,5.2vw,49px)}
+.read-sub{font-size:clamp(15px,3.1vw,24px);font-weight:1000;color:#148658}
+.read-picture{font-size:clamp(83px,14vw,133px)}
+.feedback{min-height:40px}
+.feedback.good{filter:drop-shadow(0 5px 8px rgba(146,93,27,.21))}
+@media(max-width:760px){
+  .app{max-width:560px;gap:9px}
+  .home{justify-content:flex-start;gap:13px}
+  .hero{min-height:132px;padding:11px 15px;border-radius:25px}
+  .hero-cloud{border-radius:25px}
+  .hero-logo{width:100px;height:100px;border-radius:25px}
+  .hero-heading{font-size:clamp(27px,7vw,39px)}
+  .hero-icons{font-size:20px}
+  .hero-spark-one{right:10px;top:6px;font-size:18px}
+  .cards{grid-template-columns:1fr;gap:12px}
+  .module-card{min-height:142px;height:142px;display:grid;grid-template-columns:100px minmax(0,1fr) 37px;grid-template-rows:auto auto;align-items:center;text-align:left;justify-content:stretch;column-gap:10px;row-gap:6px;padding:14px 12px;}
+  .module-top{position:absolute;top:7px;right:7px;z-index:2;min-height:unset}
+  .module-reset{width:28px;height:28px;min-height:28px;min-width:28px;font-size:18px}
+  .module-fig{grid-column:1;grid-row:1/3;min-height:100px;align-self:center;justify-self:center;width:100px;gap:4px;background:rgba(255,255,255,.16);border-radius:22px}
+  .module-icon{font-size:57px}
+  .module-mini{font-size:17px}
+  .module-label{grid-column:2;grid-row:1;align-self:end;font-size:clamp(21px,5.4vw,28px);text-align:left;gap:4px}
+  .module-label small{font-size:.61em}
+  .module-progress{grid-column:2;grid-row:2;align-self:start;justify-self:start;padding:5px 12px}
+  .module-arrow{grid-column:3;grid-row:1/3;position:static;justify-self:center;align-self:center;width:35px;height:35px}
+  .board{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:8px}
+  .panel{min-height:244px;border-radius:22px;padding:9px 6px}
+  .math-panel{gap:18px}
+  .visual-panel{padding:8px 5px}
+  .equation{font-size:clamp(32px,8.5vw,54px);letter-spacing:-1px}
+  .equation.small{font-size:clamp(19px,5.6vw,39px)}
+  .answer-slot{height:80px;border-radius:17px;font-size:35px;width:min(185px,95%)}
+  .object-area{min-height:215px;gap:7px}
+  .object-group{min-height:70px;gap:3px;padding:5px 3px;border-radius:14px}
+  .pict{font-size:clamp(19px,5vw,27px)}
+  .subtractions .object-group{min-height:200px;gap:4px}
+  .subtractions .pict{font-size:clamp(20px,5.5vw,28px)}
+  .object-mark{font-size:26px}
+  .bundle{padding:4px 6px}.bundle .pic{font-size:20px}.bundle .num{font-size:13px}
+  .choices{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:7px}
+  .choice{font-size:clamp(21px,6.3vw,30px);min-height:69px;border-radius:14px}
+  #readView .board{grid-template-columns:1fr;gap:10px}
+  .read-panel-left{min-height:180px;gap:9px}
+  .read-panel-right{min-height:unset;padding:12px}
+  .read-picture{font-size:85px}
+  .read-choices{grid-template-columns:1fr;gap:8px}
+  .read-choice{min-height:66px;font-size:clamp(26px,6vw,34px);border-radius:17px}
+}
+@media(max-width:375px){
+  .app{padding-inline:10px}
+  .brandmark{height:47px;width:47px;border-radius:16px}
+  .brandtitle{font-size:22px}.brandmini{font-size:9px}
+  .hero{min-height:112px}
+  .hero-logo{height:85px;width:85px;border-radius:22px}
+  .hero-inner{gap:13px}
+  .hero-heading{font-size:27px}
+  .hero-icons{font-size:17px;padding:5px 8px}
+  .module-card{height:128px;min-height:128px;grid-template-columns:85px minmax(0,1fr) 30px;column-gap:8px}
+  .module-fig{width:85px;min-height:92px}
+  .module-icon{font-size:48px}.module-mini{font-size:16px}
+  .module-label{font-size:21px}
+  .module-arrow{width:30px;height:30px;font-size:12px}
+  .choice{min-height:64px;font-size:21px}
+  .panel{min-height:218px}
+  .object-area{min-height:200px}
+  .pict{font-size:18px}
+  .subtractions .pict{font-size:20px}
+}
+@media(min-width:761px){
+  .module-card{min-height:255px}
+  .module-label{font-size:28px}
+  .hero{min-height:174px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brandmark" aria-hidden="true">✦</div>
+      <div class="brandmark" aria-hidden="true"><img src="./icono-192.png" alt=""></div>
       <div class="brandtext">
-        <div class="brandtitle">Suma Aventura</div>
-        <div class="brandmini">Aprender jugando</div>
+        <div class="brandtitle">APRENDE A</div>
+        <div class="brandmini">🌟 1 · 2 · A B C</div>
       </div>
     </div>
     <div class="toolbar">
@@ -197,12 +333,13 @@ button:focus-visible{outline:3px solid #f3b23e;outline-offset:3px}
   </header>
 
   <main class="screen home" id="homeScreen">
-    <section class="hero" aria-hidden="true">
+    <section class="hero" aria-label="Aprende jugando">
       <div class="hero-cloud"></div>
+      <span class="hero-spark hero-spark-one" aria-hidden="true">✨</span>
+      <span class="hero-spark hero-spark-two" aria-hidden="true">🌈</span>
       <div class="hero-inner">
-        <span class="hero-face">🧒</span>
-        <span class="hero-nums">2 + 2</span>
-        <span class="hero-word">📚</span>
+        <img src="./icono-192.png" class="hero-logo" alt="" width="112" height="112">
+        <div class="hero-copy"><span class="hero-heading">¡A JUGAR!</span><span class="hero-icons" aria-hidden="true">🍎 + 🔢 + 📖</span></div>
       </div>
     </section>
 
@@ -210,24 +347,24 @@ button:focus-visible{outline:3px solid #f3b23e;outline-offset:3px}
       <div class="card-wrap">
         <button class="module-card sum" id="sumCard" aria-label="Aprende a sumar">
           <div class="module-top"><span class="module-reset" id="sumReset" hidden>↻</span></div>
-          <div class="module-fig" aria-hidden="true"><span>🍎🍎</span><span class="big">+</span><span>🍎</span></div>
-          <div class="module-label">Aprende a sumar</div>
+          <div class="module-fig" aria-hidden="true"><span class="module-icon">🍎</span><span class="module-mini">2 + 2</span></div>
+          <div class="module-label"><small>Aprende a</small><strong>sumar</strong></div><span class="module-arrow" aria-hidden="true">▶</span>
           <div class="module-progress" id="sumCounter">0 / 100</div>
         </button>
       </div>
       <div class="card-wrap">
         <button class="module-card sub" id="subCard" aria-label="Aprende a restar">
           <div class="module-top"><span class="module-reset" id="subReset" hidden>↻</span></div>
-          <div class="module-fig" aria-hidden="true"><span>🍓🍓🍓</span><span class="big">−</span><span>🍓</span></div>
-          <div class="module-label">Aprende a restar</div>
+          <div class="module-fig" aria-hidden="true"><span class="module-icon">🍓</span><span class="module-mini">5 − 2</span></div>
+          <div class="module-label"><small>Aprende a</small><strong>restar</strong></div><span class="module-arrow" aria-hidden="true">▶</span>
           <div class="module-progress" id="subCounter">0 / 50</div>
         </button>
       </div>
       <div class="card-wrap">
         <button class="module-card read" id="readCard" aria-label="Aprende a leer">
           <div class="module-top"><span class="module-reset" id="readReset" hidden>↻</span></div>
-          <div class="module-fig" aria-hidden="true"><span>🐱</span><span class="big">A</span><span>📖</span></div>
-          <div class="module-label">Aprende a leer</div>
+          <div class="module-fig" aria-hidden="true"><span class="module-icon">📚</span><span class="module-mini">A B C</span></div>
+          <div class="module-label"><small>Aprende a</small><strong>leer</strong></div><span class="module-arrow" aria-hidden="true">▶</span>
           <div class="module-progress" id="readCounter">0 / 40</div>
         </button>
       </div>
@@ -269,8 +406,8 @@ button:focus-visible{outline:3px solid #f3b23e;outline-offset:3px}
       <section class="board" aria-label="Actividad de lectura">
         <div class="panel read-panel-left">
           <div class="read-picture" id="readPicture">🐱</div>
-          <div class="read-word-big" id="readWordBig">GATO</div>
-          <div class="read-sub" id="readSub">GA-TO</div>
+          <div class="read-word-big" id="readWordBig">•••</div>
+          <div class="read-sub" id="readSub"></div>
         </div>
         <div class="panel read-panel-right">
           <div class="read-choices" id="readChoices"></div>
@@ -342,7 +479,7 @@ const READ_BANK=[
   {word:'QUESO',emoji:'🧀',syllables:'QUE-SO'},
   {word:'BARCO',emoji:'⛵',syllables:'BAR-CO'},
   {word:'GLOBO',emoji:'🎈',syllables:'GLO-BO'},
-  {word:'RATON',emoji:'🐭',syllables:'RA-TÓN'},
+  {word:'RATÓN',emoji:'🐭',syllables:'RA-TÓN'},
   {word:'PAYASO',emoji:'🤡',syllables:'PA-YA-SO'},
   {word:'BANANA',emoji:'🍌',syllables:'BA-NA-NA'},
   {word:'TOMATE',emoji:'🍅',syllables:'TO-MA-TE'},
@@ -421,32 +558,51 @@ try{
 }catch(_e){}
 const save=()=>{try{localStorage.setItem(STORAGE,JSON.stringify(progress));}catch(_e){}};
 
-let mode='sum',index=0,locked=false,wrongHere=false,voiceEnabled=true,advanceTimer=null,installPrompt=null,currentScreen='homeScreen',activeDrag=null;
+let mode='sum',index=0,locked=false,wrongHere=false,voiceEnabled=true,advanceTimer=null,installPrompt=null,currentScreen='homeScreen',activeDrag=null,activityToken=0;
 const count=()=>TOTALS[mode];
 const current=()=>BANK[mode][index];
 const result=q=>mode==='sum' ? q.a+q.b : q.a-q.b;
 const stage=(i,max)=> i<max*.34 ? '🌱' : i<max*.67 ? '⭐' : '🚀';
 
-function cancelVoice(){ if('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(_e){} } }
+let pendingSpeech=null;
+function cancelVoice(){
+  if(pendingSpeech){ const done=pendingSpeech; pendingSpeech=null; done(false); }
+  if('speechSynthesis' in window){ try{speechSynthesis.cancel();}catch(_e){} }
+}
 function findVoice(){
   if(!('speechSynthesis' in window)) return null;
   const voices=speechSynthesis.getVoices();
-  return voices.find(v=>/^es(-|_)/i.test(v.lang)) || voices.find(v=>/spanish/i.test(v.name)) || voices[0] || null;
+  return voices.find(v=>/^es[-_](PE|MX|ES|US|AR|CO|CL)/i.test(v.lang)) ||
+         voices.find(v=>/^es[-_]/i.test(v.lang)) ||
+         voices.find(v=>/spanish/i.test(v.name)) || null;
 }
-function speak(text, opts={}){
-  if(!voiceEnabled || !('speechSynthesis' in window) || !text) return;
+function speak(text,opts={}){
   cancelVoice();
-  const utter=new SpeechSynthesisUtterance(text);
-  utter.lang='es-ES';
-  utter.rate=opts.rate || 0.92;
-  utter.pitch=opts.pitch || 1.03;
-  const voice=findVoice();
-  if(voice){ utter.voice=voice; utter.lang=voice.lang || utter.lang; }
-  try{ speechSynthesis.speak(utter); }catch(_e){}
+  if(!voiceEnabled || !('speechSynthesis' in window) || !text) return Promise.resolve(false);
+  return new Promise(resolve=>{
+    let finished=false,timer;
+    function done(ok){
+      if(finished)return;
+      finished=true;
+      clearTimeout(timer);
+      if(pendingSpeech===done) pendingSpeech=null;
+      resolve(ok);
+    }
+    pendingSpeech=done;
+    const utter=new SpeechSynthesisUtterance(text);
+    utter.lang='es-ES';
+    utter.rate=opts.rate ?? .89;
+    utter.pitch=opts.pitch ?? 1.06;
+    const voice=findVoice();
+    if(voice){utter.voice=voice;utter.lang=voice.lang||utter.lang;}
+    utter.onend=()=>done(true);
+    utter.onerror=()=>done(false);
+    // Emergencia si Android no avisa el fin de la voz: nunca bloquear el juego para siempre.
+    timer=setTimeout(()=>{try{speechSynthesis.cancel();}catch(_e){}done(false);},Math.min(23000,Math.max(6500,text.length*250)));
+    try{speechSynthesis.speak(utter);}catch(_e){done(false);}
+  });
 }
-if('speechSynthesis' in window){
-  speechSynthesis.onvoiceschanged=()=>{};
-}
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged=()=>{};
 
 function show(screen){
   currentScreen=screen;
@@ -477,7 +633,7 @@ function speakQuestion(){
   else speak(`¿Dónde dice ${q.word}?`,{rate:.84});
 }
 function startGame(which){
-  clearTimeout(advanceTimer); cancelVoice();
+  activityToken++; clearTimeout(advanceTimer); cancelVoice();
   mode=which; index=progress[mode].index; wrongHere=false; locked=false;
   if(index>=count()){ showFinish(); return; }
   show('playScreen');
@@ -516,13 +672,14 @@ function renderSubtraction(q){
 }
 function optionsForMath(q){
   const answer=result(q), rng=rngSeed((mode==='sum'?13:29)*(index+1)+answer*17), total=(index>=Math.floor(count()*0.65)?5:4);
-  const set=new Set([answer]);
-  while(set.size<total){
-    const delta=rand(rng,1,mode==='sum'?Math.max(3,Math.min(20,Math.ceil(answer/3)+2)):Math.max(2,Math.min(10,Math.ceil(answer/2)+2)));
-    const candidate=Math.max(0, answer + (rng()>.5 ? delta : -delta));
-    set.add(candidate);
+  // Candidatos únicos, incluso si el resultado es 0; evita bucles infinitos.
+  const offsets=[];
+  for(let distance=1;distance<=total+4;distance++){
+    if(answer-distance>=0) offsets.push(answer-distance);
+    offsets.push(answer+distance);
   }
-  return shuffle([...set],rng);
+  shuffle(offsets,rng);
+  return shuffle([answer,...offsets.slice(0,total-1)],rng);
 }
 function renderMathChoices(q){
   const opts=optionsForMath(q);
@@ -542,8 +699,8 @@ function renderMathChoices(q){
 }
 function renderReading(q){
   $('readPicture').textContent=q.emoji;
-  $('readWordBig').textContent=q.word;
-  $('readSub').textContent=q.syllables;
+  $('readWordBig').textContent='•••';
+  $('readSub').textContent='';
   const rng=rngSeed(7021 + index*97);
   const pool=READ_BANK.map(item=>item.word).filter(w=>w!==q.word);
   shuffle(pool,rng);
@@ -560,6 +717,7 @@ function renderReading(q){
   });
 }
 function renderCurrent(){
+  activityToken++;
   clearTimeout(advanceTimer);
   locked=false; wrongHere=false;
   $('feedback').className='feedback';
@@ -571,6 +729,7 @@ function renderCurrent(){
     return;
   }
   $('equation').textContent=`${q.a} ${mode==='sum'?'+':'−'} ${q.b}`;
+  $('equation').classList.toggle('small', q.a>=100||q.b>=100);
   $('answerSlot').textContent='?';
   $('answerSlot').className='answer-slot';
   if(mode==='sum') renderAddition(q); else renderSubtraction(q);
@@ -580,99 +739,112 @@ function markWrong(btn){
   btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
   $('feedback').className='feedback bad';
   $('feedback').textContent='🙂';
-  if(mode==='read') speak('Intenta otra vez',{rate:.86,pitch:1.05}); else speak('Intenta otra vez',{rate:.88,pitch:1.04});
+  if(mode==='read') speak(`${btn.textContent.toLowerCase()}, no es. Intenta otra vez`,{rate:.83,pitch:1.04}); else speak('Intenta otra vez',{rate:.88,pitch:1.04});
 }
-function correctCommon(){
+function correctCommon(speechPromise, minVisibleMs){
   locked=true;
   if(!wrongHere) progress[mode].clean += 1; else progress[mode].wrong += 1;
   progress[mode].index = Math.min(count(), index+1);
   save();
   $('progressFill').style.width=`${((index+1)/count())*100}%`;
   $('feedback').className='feedback good';
-  $('feedback').textContent='🎉';
-  advanceTimer=setTimeout(()=>{
-    index += 1;
-    if(index>=count()) showFinish(); else renderCurrent();
-    if(index<count()) speakQuestion();
-  },1050);
+  $('feedback').textContent='🎉🌟🎉';
+  const token=activityToken;
+  // La respuesta permanece hasta que termine de hablar Y haya sido visible el tiempo mínimo.
+  const minHold=new Promise(resolve=>{advanceTimer=setTimeout(resolve,minVisibleMs);});
+  Promise.all([Promise.resolve(speechPromise),minHold]).then(()=>{
+    if(token!==activityToken || currentScreen!=='playScreen') return;
+    index+=1;
+    if(index>=count()) {showFinish();return;}
+    renderCurrent();
+    speakQuestion();
+  });
 }
 function tryAnswer(value,btn){
   if(locked) return;
-  const ok = Number(value)===result(current());
-  if(!ok){
-    wrongHere=true;
-    markWrong(btn);
-    return;
-  }
+  const ok=Number(value)===result(current());
+  if(!ok){wrongHere=true;markWrong(btn);return;}
   $('answerSlot').textContent=String(value);
   $('answerSlot').classList.add('correct');
-  document.querySelectorAll('.choice').forEach(el=>{ el.disabled=true; if(el===btn) el.classList.add('correct-choice'); });
-  speak('Muy bien',{rate:.9,pitch:1.08});
-  correctCommon();
+  document.querySelectorAll('.choice').forEach(el=>{el.disabled=true;if(el===btn)el.classList.add('correct-choice');});
+  const q=current();
+  const speech=speak(`${q.a} ${mode==='sum'?'más':'menos'} ${q.b} es ${value}. ¡Muy bien!`,{rate:.86,pitch:1.07});
+  correctCommon(speech,2700);
 }
 function tryReadAnswer(word,btn){
   if(locked) return;
   const q=current();
-  if(word!==q.word){
-    wrongHere=true;
-    markWrong(btn);
-    return;
-  }
-  document.querySelectorAll('.read-choice').forEach(el=>{ el.disabled=true; if(el===btn) el.classList.add('correct-choice'); });
-  $('feedback').className='feedback good';
-  $('feedback').textContent='📚';
-  speak(`${q.word}. ${q.syllables}. Muy bien`,{rate:.8,pitch:1.03});
-  correctCommon();
+  if(word!==q.word){wrongHere=true;markWrong(btn);return;}
+  document.querySelectorAll('.read-choice').forEach(el=>{el.disabled=true;if(el===btn)el.classList.add('correct-choice');});
+  $('readWordBig').textContent=q.word;
+  $('readSub').textContent=q.syllables.replaceAll('-', ' · ');
+  const spokenSyllables=q.syllables.replaceAll('-', '. ');
+  const speech=speak(`${q.word.toLowerCase()}. ${spokenSyllables.toLowerCase()}. ${q.word.toLowerCase()}. ¡Muy bien!`,{rate:.73,pitch:1.02});
+  correctCommon(speech,4100);
 }
+
 function addDragHandlers(btn,value){
   btn.addEventListener('pointerdown',ev=>startDrag(ev,btn,value));
 }
 function startDrag(ev,btn,value){
-  if(locked || mode==='read') return;
-  ev.preventDefault();
-  const rect=btn.getBoundingClientRect();
-  const ghost=document.createElement('div');
-  ghost.className='drag-ghost';
-  ghost.textContent=String(value);
-  document.body.appendChild(ghost);
-  btn.classList.add('drag-origin');
-  activeDrag={id:ev.pointerId,btn,value,ghost,offsetX:ev.clientX-rect.left,offsetY:ev.clientY-rect.top};
-  moveGhost(ev.clientX,ev.clientY);
-  btn.setPointerCapture?.(ev.pointerId);
-  window.addEventListener('pointermove',onPointerMove,{passive:false});
-  window.addEventListener('pointerup',onPointerUp,{passive:false});
-  window.addEventListener('pointercancel',cancelDrag,{passive:false});
+  if(locked || mode==='read' || ev.button!==0) return;
+  const drag={id:ev.pointerId,btn,value,ghost:null,startX:ev.clientX,startY:ev.clientY,moved:false};
+  activeDrag=drag;
+  if(btn.setPointerCapture)try{btn.setPointerCapture(ev.pointerId);}catch(_e){}
+  btn.addEventListener('pointermove',onPointerMove);
+  btn.addEventListener('pointerup',onPointerUp,{once:true});
+  btn.addEventListener('pointercancel',cancelDrag,{once:true});
 }
-function moveGhost(x,y){ if(activeDrag) activeDrag.ghost.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) rotate(-6deg)`; }
+function moveGhost(x,y){
+  if(activeDrag?.ghost){
+    activeDrag.ghost.style.left=`${x}px`;
+    activeDrag.ghost.style.top=`${y}px`;
+  }
+}
 function onPointerMove(ev){
-  if(!activeDrag || ev.pointerId!==activeDrag.id) return;
-  ev.preventDefault();
+  const d=activeDrag;
+  if(!d || ev.pointerId!==d.id) return;
+  const dx=ev.clientX-d.startX,dy=ev.clientY-d.startY;
+  if(!d.moved && Math.hypot(dx,dy)<9) return;
+  if(!d.moved){
+    d.moved=true;
+    d.ghost=document.createElement('div');
+    d.ghost.className='drag-ghost';
+    d.ghost.textContent=String(d.value);
+    document.body.appendChild(d.ghost);
+    d.btn.classList.add('drag-origin');
+  }
   moveGhost(ev.clientX,ev.clientY);
-  const slotRect=$('answerSlot').getBoundingClientRect();
-  const over=ev.clientX>=slotRect.left&&ev.clientX<=slotRect.right&&ev.clientY>=slotRect.top&&ev.clientY<=slotRect.bottom;
-  $('answerSlot').classList.toggle('over',over);
+  const rect=$('answerSlot').getBoundingClientRect();
+  $('answerSlot').classList.toggle('over',ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom);
 }
-function endDrag(clean=true){
-  if(!$('answerSlot')) return;
+function endDrag(){
   $('answerSlot').classList.remove('over');
-  if(!activeDrag) return;
+  if(!activeDrag)return;
   activeDrag.btn.classList.remove('drag-origin');
-  activeDrag.ghost.remove();
-  window.removeEventListener('pointermove',onPointerMove);
-  window.removeEventListener('pointerup',onPointerUp);
-  window.removeEventListener('pointercancel',cancelDrag);
+  activeDrag.btn.removeEventListener('pointermove',onPointerMove);
+  activeDrag.btn.removeEventListener('pointerup',onPointerUp);
+  activeDrag.btn.removeEventListener('pointercancel',cancelDrag);
+  activeDrag.ghost?.remove();
   activeDrag=null;
 }
 function onPointerUp(ev){
-  if(!activeDrag || ev.pointerId!==activeDrag.id) return;
-  ev.preventDefault();
-  const slotRect=$('answerSlot').getBoundingClientRect();
-  const over=ev.clientX>=slotRect.left&&ev.clientX<=slotRect.right&&ev.clientY>=slotRect.top&&ev.clientY<=slotRect.bottom;
-  const {btn,value}=activeDrag;
+  const d=activeDrag;
+  if(!d || ev.pointerId!==d.id)return;
+  const rect=$('answerSlot').getBoundingClientRect();
+  const over=ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom;
+  const moved=d.moved,value=d.value,btn=d.btn;
   endDrag();
-  if(over) tryAnswer(value,btn);
+  if(moved){
+    // Evita que el clic generado tras arrastrar seleccione la opción accidentalmente.
+    const suppress=event=>{event.preventDefault();event.stopImmediatePropagation();};
+    btn.addEventListener('click',suppress,{once:true,capture:true});
+    setTimeout(()=>btn.removeEventListener('click',suppress,true),120);
+    if(over) tryAnswer(value,btn);
+  }
 }
-function cancelDrag(){ endDrag(false); }
+function cancelDrag(){endDrag();}
+
 function showFinish(){
   show('finishScreen');
   $('finishNum').textContent=`${count()} / ${count()}`;
@@ -702,17 +874,17 @@ $('readCard').addEventListener('click',()=>startGame('read'));
 $('sumReset').addEventListener('click',ev=>{ev.stopPropagation();askReset('sum');});
 $('subReset').addEventListener('click',ev=>{ev.stopPropagation();askReset('sub');});
 $('readReset').addEventListener('click',ev=>{ev.stopPropagation();askReset('read');});
-$('homeBtn').addEventListener('click',()=>{ clearTimeout(advanceTimer); cancelVoice(); show('homeScreen'); });
-$('finishHomeBtn').addEventListener('click',()=>{ clearTimeout(advanceTimer); cancelVoice(); show('homeScreen'); });
+$('homeBtn').addEventListener('click',()=>{ activityToken++; clearTimeout(advanceTimer); cancelVoice(); show('homeScreen'); });
+$('finishHomeBtn').addEventListener('click',()=>{ activityToken++; clearTimeout(advanceTimer); cancelVoice(); show('homeScreen'); });
 $('againBtn').addEventListener('click',()=>{
   progress[mode]={index:0,clean:0,wrong:0}; save(); startGame(mode);
 });
-$('listenBtn').addEventListener('click',()=>speakQuestion());
+$('listenBtn').addEventListener('click',()=>{if(!locked)speakQuestion();else if(mode==='read')speak(current().word,{rate:.76});else speak(String(result(current())));});
 $('audioToggle').addEventListener('click',()=>{
   voiceEnabled=!voiceEnabled;
   $('speakerOn').hidden=!voiceEnabled;
   $('speakerOff').hidden=voiceEnabled;
-  if(!voiceEnabled) cancelVoice(); else speakQuestion();
+  if(!voiceEnabled) cancelVoice(); else if(!locked&&currentScreen==='playScreen') speakQuestion();
 });
 
 window.addEventListener('keydown',ev=>{
@@ -731,7 +903,7 @@ window.addEventListener('beforeinstallprompt',ev=>{
   $('installBtn').hidden=false;
 });
 $('installBtn').addEventListener('click',async()=>{
-  if(!installPrompt) return;
+  if(!installPrompt){openModal('Instalar APRENDE A','En Chrome, abre ⋮ y elige Instalar aplicación. En algunos teléfonos aparece Agregar a pantalla principal.',()=>{});return;}
   installPrompt.prompt();
   try{ await installPrompt.userChoice; }catch(_e){}
   installPrompt=null;
@@ -740,21 +912,7 @@ $('installBtn').addEventListener('click',async()=>{
 window.addEventListener('appinstalled',()=>{ $('installBtn').hidden=true; installPrompt=null; });
 
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
-if(!window.matchMedia('(display-mode: standalone)').matches && !('BeforeInstallPromptEvent' in window)){
-  setTimeout(()=>{ if(!installPrompt) $('installBtn').hidden=true; },1200);
-}
-
-const manifest={
-  name:'Suma Aventura', short_name:'Suma Aventura', start_url:'./', scope:'./', display:'standalone', background_color:'#f7f8ff', theme_color:'#6b6cf4', orientation:'portrait',
-  icons:[
-    {src:'./icono-192.png',sizes:'192x192',type:'image/png',purpose:'any maskable'},
-    {src:'./icono-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}
-  ]
-};
-const manifestBlob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
-const manifestURL=URL.createObjectURL(manifestBlob);
-const link=document.querySelector('link[rel="manifest"]');
-if(link) link.href=manifestURL;
+if(window.matchMedia('(display-mode: standalone)').matches){$('installBtn').hidden=true;}
 
 updateHome();
 show('homeScreen');
